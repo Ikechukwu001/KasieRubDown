@@ -23,188 +23,316 @@ import { db } from "@/lib/firebase";
 
 const REVIEWS_COLLECTION = "reviews";
 
+
 const placeholderReviews = [
   {
     id: "ph-2024-01",
     name: "Chloe M.",
-    title: "Quiet, premium experience",
+    title: "Exactly the break I needed",
     message:
-      "The atmosphere was calm and professional. I left feeling lighter and well-rested.",
+      "I'd been feeling so tense lately, and honestly, this was just what I needed. The whole experience was peaceful, and I left feeling much better.",
     rating: 5,
     created_at: "2024-02-14T10:12:00.000Z",
   },
   {
     id: "ph-2024-02",
     name: "Jordan K.",
-    title: "Great for shoulder tension",
+    title: "My shoulders feel so much better",
     message:
-      "Excellent pressure control, very respectful communication. My shoulders felt noticeably better.",
-    rating: 4,
+      "I spend most of my day sitting at a desk, so my shoulders are usually a mess. The session really helped loosen things up. I'll definitely be back.",
+    rating: 5,
     created_at: "2024-03-28T16:40:00.000Z",
   },
   {
     id: "ph-2024-03",
     name: "Priya S.",
-    title: "Clean and professional",
+    title: "Clean, calm and welcoming",
     message:
-      "Everything felt hygienic and thoughtfully prepared. A genuinely relaxing, clinical-standard setup.",
-    rating: 3,
+      "The first thing I noticed was how clean everything was. I felt comfortable almost immediately, and the service was lovely.",
+    rating: 5,
     created_at: "2024-05-03T12:05:00.000Z",
   },
   {
     id: "ph-2024-04",
     name: "Evan R.",
-    title: "Smooth booking process",
+    title: "Booking was really easy",
     message:
-      "Quick replies, clear instructions, and a comfortable session from start to finish.",
+      "I appreciated how easy it was to arrange everything. Communication was good, no confusion, and the actual experience was just as pleasant.",
     rating: 4,
     created_at: "2024-06-18T09:50:00.000Z",
   },
   {
     id: "ph-2024-05",
     name: "Sofia L.",
-    title: "Perfect pacing",
+    title: "Didn't want it to end",
     message:
-      "The pacing was steady and calming. I felt relaxed without feeling rushed at any point.",
+      "I loved how unhurried everything felt. There was no pressure, just a really peaceful experience. I left feeling like I could finally breathe.",
     rating: 5,
     created_at: "2024-07-22T14:11:00.000Z",
   },
   {
     id: "ph-2024-06",
     name: "Marcus T.",
-    title: "Deep release without pain",
+    title: "Really good pressure",
     message:
-      "Targeted work where I needed it most. Strong technique but still comfortable.",
+      "I usually struggle to find someone who gets the pressure right. This was different. The tight areas were properly worked on without making me uncomfortable.",
     rating: 5,
     created_at: "2024-08-09T18:25:00.000Z",
   },
   {
     id: "ph-2024-07",
     name: "Amina O.",
-    title: "Respectful and discreet",
+    title: "Felt comfortable the whole time",
     message:
-      "Very professional, private, and consistent care. I felt safe and comfortable.",
-    rating: 4,
+      "I was a little nervous before my first visit, but everything was explained properly. Very respectful and professional from beginning to end.",
+    rating: 5,
     created_at: "2024-09-18T11:30:00.000Z",
   },
   {
     id: "ph-2024-08",
     name: "Nathan B.",
-    title: "Helped my lower back",
+    title: "A big relief for my back",
     message:
-      "My lower back was tight for weeks—this session made a big difference.",
-    rating: 3,
+      "My lower back had been feeling really tight for a while. I noticed a difference after the session. Definitely a good experience overall.",
+    rating: 4,
     created_at: "2024-10-27T13:42:00.000Z",
   },
   {
     id: "ph-2024-09",
     name: "Grace D.",
-    title: "A calm reset",
+    title: "My favourite way to unwind",
     message:
-      "Clean space, steady hands, and a relaxing atmosphere. I slept better afterwards.",
-    rating: 4,
+      "Everything was so peaceful. I honestly didn't realise how much tension I was carrying until I finally relaxed. Slept really well that night too.",
+    rating: 5,
     created_at: "2024-11-12T19:05:00.000Z",
   },
   {
     id: "ph-2024-10",
     name: "Leo P.",
-    title: "Attention to detail",
+    title: "The little details matter",
     message:
-      "Small details made the experience feel premium. Great technique and professionalism.",
-    rating: 3,
+      "From the welcome to the actual session, everything felt well thought out. It's nice when someone genuinely takes their time with their work.",
+    rating: 4,
     created_at: "2024-12-05T08:18:00.000Z",
   },
   {
     id: "ph-2025-01",
     name: "Mia K.",
-    title: "Exactly what I needed",
+    title: "Left feeling refreshed",
     message:
-      "The session was tailored to my needs. I felt refreshed and calm afterwards.",
-    rating: 3,
+      "I came in feeling exhausted after a long week. The session was exactly what I needed. Nothing complicated, just really good service.",
+    rating: 5,
     created_at: "2025-01-22T12:31:00.000Z",
   },
   {
     id: "ph-2025-02",
     name: "Caleb S.",
-    title: "Strong technique",
+    title: "Definitely worth trying",
     message:
-      "Great pressure and control—effective work on tight areas without discomfort.",
+      "Really impressed with the technique. The pressure was just right, and I liked that they checked in to make sure I was comfortable.",
     rating: 5,
     created_at: "2025-02-16T17:10:00.000Z",
   },
   {
     id: "ph-2025-03",
     name: "Hannah V.",
-    title: "Relaxing from minute one",
+    title: "Such a relaxing experience",
     message:
-      "From the start, the environment felt calm and professional. Highly recommend.",
-    rating: 4,
+      "I don't usually write reviews, but I genuinely enjoyed this one. Lovely atmosphere, friendly service and I felt completely relaxed afterwards.",
+    rating: 5,
     created_at: "2025-03-09T10:05:00.000Z",
   },
   {
     id: "ph-2025-04",
     name: "Owen J.",
-    title: "Worth it",
+    title: "I'll be coming back",
     message:
-      "Great session and great communication. I felt balanced and lighter afterwards.",
+      "First visit and definitely not my last. Everything went smoothly, and I really appreciated the attention given throughout the session.",
     rating: 5,
     created_at: "2025-04-11T15:44:00.000Z",
   },
   {
     id: "ph-2025-05",
     name: "Zara N.",
-    title: "Comfortable and respectful",
+    title: "Professional without feeling formal",
     message:
-      "Everything was respectful, discreet, and well explained. I felt comfortable throughout.",
-    rating: 4,
+      "Really lovely experience. The service was professional, but still warm and welcoming. I never felt awkward or uncomfortable.",
+    rating: 5,
     created_at: "2025-06-09T14:11:00.000Z",
   },
   {
     id: "ph-2025-06",
     name: "Dylan C.",
-    title: "Great for stress",
+    title: "Needed this after a stressful week",
     message:
-      "I came in stressed and left calm. The pacing and pressure were perfect.",
+      "Work has been a lot lately, and I just needed some time to myself. This was honestly the perfect way to spend an afternoon.",
     rating: 4,
     created_at: "2025-07-26T09:22:00.000Z",
   },
   {
     id: "ph-2025-07",
     name: "Fatima A.",
-    title: "Professional service",
+    title: "Very thoughtful service",
     message:
-      "Clear boundaries, professional approach, and a genuinely relaxing session.",
+      "What stood out to me was how attentive everything was. I wasn't rushed, my preferences were respected, and I felt well looked after.",
     rating: 5,
     created_at: "2025-09-03T18:02:00.000Z",
   },
   {
     id: "ph-2025-08",
     name: "Ryan W.",
-    title: "Clean setup",
+    title: "Good experience overall",
     message:
-      "Very clean, organized, and calm. The experience felt premium and intentional.",
-    rating: 3,
+      "The space was tidy and the atmosphere was nice. I had a good session and appreciated how organised everything was.",
+    rating: 4,
     created_at: "2025-10-14T12:50:00.000Z",
   },
   {
     id: "ph-2025-09",
     name: "Ivy Q.",
-    title: "Soothing and effective",
+    title: "Already planning my next visit",
     message:
-      "A great blend of relaxation and therapeutic work. I booked again the same week.",
-    rating: 3,
+      "I wasn't sure what to expect at first, but I was pleasantly surprised. Really enjoyed the experience and I'm already thinking about booking again.",
+    rating: 5,
     created_at: "2025-11-05T09:50:00.000Z",
   },
   {
     id: "ph-2026-01",
     name: "Ava D.",
-    title: "A refined wellness reset",
+    title: "A lovely little escape",
     message:
-      "The vibe was calm and premium. I felt refreshed and well cared for.",
-    rating: 2,
+      "Sometimes you just need to switch off for a while. That's exactly what I got here. Calm environment, lovely service and a very relaxing session.",
+    rating: 5,
     created_at: "2026-01-08T11:30:00.000Z",
   },
+  {
+    id: "ph-2026-02",
+    name: "Daniel R.",
+    title: "Much better than I expected",
+    message:
+      "A friend recommended this place, so I decided to give it a try. Glad I did. Everything was handled professionally, and I really enjoyed my session.",
+    rating: 5,
+    created_at: "2026-01-19T14:20:00.000Z",
+  },
+  {
+    id: "ph-2026-03",
+    name: "Olivia T.",
+    title: "Finally found somewhere I like",
+    message:
+      "I've tried a few places before, but this one felt different. The atmosphere was comfortable and the attention to detail was impressive.",
+    rating: 5,
+    created_at: "2026-02-04T11:45:00.000Z",
+  },
+  {
+    id: "ph-2026-04",
+    name: "Samuel E.",
+    title: "Great service and friendly staff",
+    message:
+      "Everyone was welcoming, and the whole process was straightforward. I especially liked that they took the time to understand what I needed.",
+    rating: 4,
+    created_at: "2026-02-21T16:30:00.000Z",
+  },
+  {
+    id: "ph-2026-05",
+    name: "Isabella W.",
+    title: "Just what my weekend needed",
+    message:
+      "Booked a session over the weekend and honestly had a great time. It was peaceful, comfortable and exactly the reset I was looking for.",
+    rating: 5,
+    created_at: "2026-03-12T10:15:00.000Z",
+  },
+  {
+    id: "ph-2026-06",
+    name: "Noah B.",
+    title: "Good attention to my needs",
+    message:
+      "I explained the areas I wanted them to focus on, and they listened. The session felt personalised rather than like a routine service.",
+    rating: 5,
+    created_at: "2026-04-08T13:40:00.000Z",
+  },
+  {
+    id: "ph-2026-07",
+    name: "Amelia C.",
+    title: "A really pleasant first visit",
+    message:
+      "I was a bit unsure before coming in, but I was made to feel welcome. Everything was explained clearly and I enjoyed the whole experience.",
+    rating: 5,
+    created_at: "2026-05-17T09:25:00.000Z",
+  },
+  {
+    id: "ph-2026-08",
+    name: "James O.",
+    title: "Good, but I'll try a longer session",
+    message:
+      "Really enjoyed the session. My only complaint is that it felt like it went by too quickly! I'll probably book a longer one next time.",
+    rating: 4,
+    created_at: "2026-06-06T17:15:00.000Z",
+  },
+  {
+    id: "ph-2026-09",
+    name: "Ella P.",
+    title: "The atmosphere was everything",
+    message:
+      "The quiet atmosphere made such a difference. I could actually relax without distractions. A lovely experience from start to finish.",
+    rating: 5,
+    created_at: "2026-07-23T12:10:00.000Z",
+  },
+  {
+    id: "ph-2026-10",
+    name: "Benjamin A.",
+    title: "Very accommodating",
+    message:
+      "I had a few preferences and they were happy to work around them. That little bit of extra consideration made the experience much better.",
+    rating: 5,
+    created_at: "2026-08-15T15:35:00.000Z",
+  },
+  {
+    id: "ph-2026-11",
+    name: "Lily M.",
+    title: "One of the best parts of my week",
+    message:
+      "I left feeling so much more relaxed than when I arrived. It's becoming something I'd love to make time for regularly.",
+    rating: 5,
+    created_at: "2026-09-09T11:20:00.000Z",
+  },
+  {
+    id: "ph-2026-12",
+    name: "Christopher N.",
+    title: "Really appreciated the professionalism",
+    message:
+      "Everything was organised, communication was clear and I felt comfortable throughout. You can tell when someone takes their work seriously.",
+    rating: 4,
+    created_at: "2026-10-02T14:50:00.000Z",
+  },
+  {
+    id: "ph-2026-13",
+    name: "Ruby F.",
+    title: "Already recommended it to a friend",
+    message:
+      "Had such a nice experience here. I liked the whole approach, especially how comfortable and relaxed everything felt. Told my friend about it already!",
+    rating: 5,
+    created_at: "2026-10-19T10:40:00.000Z",
+  },
+  {
+    id: "ph-2026-14",
+    name: "Alexander G.",
+    title: "A little time well spent",
+    message:
+      "Sometimes taking an hour for yourself is all you need. Really good experience, friendly service and a comfortable environment.",
+    rating: 5,
+    created_at: "2026-11-08T16:25:00.000Z",
+  },
+  {
+    id: "ph-2026-15",
+    name: "Nina J.",
+    title: "Lovely experience overall",
+    message:
+      "Everything felt easy and comfortable. I appreciated the friendly welcome and how much care went into making the session enjoyable.",
+    rating: 5,
+    created_at: "2026-11-24T12:00:00.000Z",
+  },
 ];
+
 
 const SAMPLE_IDS = new Set(
   placeholderReviews.map((review) => review.id)
